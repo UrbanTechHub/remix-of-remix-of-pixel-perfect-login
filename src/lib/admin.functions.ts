@@ -76,8 +76,9 @@ export const adjustBalance = createServerFn({ method: "POST" })
     const current = Number((prof as any)[col]);
     const next = current + Number(data.amount);
 
+    const patch: Record<string, number> = { [col]: next };
     const { error: uErr } = await supabaseAdmin
-      .from("profiles").update({ [col]: next }).eq("id", data.user_id);
+      .from("profiles").update(patch as any).eq("id", data.user_id);
     if (uErr) throw new Error(uErr.message);
 
     const { error: tErr } = await supabaseAdmin.from("transactions").insert({
