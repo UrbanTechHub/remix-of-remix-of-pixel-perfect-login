@@ -73,9 +73,6 @@ function Dashboard() {
       )}
       <header className="bg-white border-b border-[#e5e5e5]">
         <div className="max-w-[720px] mx-auto px-4 pt-3 pb-2">
-          <div className="flex items-center justify-center pb-2 border-b border-[#f1f1f1] mb-2">
-            <img src={boaLogo.url} alt="Bank of America" className="h-7 w-auto" />
-          </div>
           <div className="flex items-start justify-between">
             <button onClick={() => navigate({ to: "/menu" })} className="flex flex-col items-center text-[#012169]" aria-label="Menu">
               <MenuIcon />
