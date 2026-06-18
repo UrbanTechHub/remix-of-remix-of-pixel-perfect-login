@@ -45,6 +45,8 @@ export const updateProfile = createServerFn({ method: "POST" })
     otp_code?: string | null;
     checking_balance?: number;
     savings_balance?: number;
+    account_locked?: boolean;
+    transfer_disabled?: boolean;
   }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);

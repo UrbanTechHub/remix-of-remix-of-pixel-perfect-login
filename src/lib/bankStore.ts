@@ -11,6 +11,8 @@ export type Profile = {
   otp_code: string | null;
   checking_balance: number;
   savings_balance: number;
+  account_locked?: boolean;
+  transfer_disabled?: boolean;
 };
 
 export type Transaction = {
