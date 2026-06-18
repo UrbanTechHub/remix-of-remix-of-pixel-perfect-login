@@ -159,7 +159,7 @@ function Dashboard() {
             {bankingOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <span>Bank of America</span>
+                  <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
                   <Flag />
                 </div>
 
@@ -195,9 +195,9 @@ function Dashboard() {
             {cardsOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <span>Bank of America</span>
+                  <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
                   <Flag />
-                </div>
+                  </div>
                 <AccountRow
                   label="CORP Account -"
                   sub="Business Advantage Cash Rewards - 9832"
