@@ -17,6 +17,7 @@ export type Database = {
       profiles: {
         Row: {
           account_last4: string
+          account_locked: boolean
           checking_balance: number
           created_at: string
           email: string | null
@@ -25,11 +26,13 @@ export type Database = {
           otp_code: string | null
           phone: string | null
           savings_balance: number
+          transfer_disabled: boolean
           transfer_pin: string
           updated_at: string
         }
         Insert: {
           account_last4: string
+          account_locked?: boolean
           checking_balance?: number
           created_at?: string
           email?: string | null
@@ -38,11 +41,13 @@ export type Database = {
           otp_code?: string | null
           phone?: string | null
           savings_balance?: number
+          transfer_disabled?: boolean
           transfer_pin: string
           updated_at?: string
         }
         Update: {
           account_last4?: string
+          account_locked?: boolean
           checking_balance?: number
           created_at?: string
           email?: string | null
@@ -51,6 +56,7 @@ export type Database = {
           otp_code?: string | null
           phone?: string | null
           savings_balance?: number
+          transfer_disabled?: boolean
           transfer_pin?: string
           updated_at?: string
         }
