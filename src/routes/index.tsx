@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import boaLogo from "@/assets/bank-of-america-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,16 +85,12 @@ function LoginPage() {
       {/* Main header */}
       <header className="max-w-[1180px] mx-auto px-4 pt-4 sm:pt-6">
         <div className="flex items-center justify-between gap-4">
-          <a href="#" className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <span
-              className="text-[#012169] font-bold tracking-tight text-[18px] sm:text-[22px] lg:text-[26px] leading-none truncate"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-            >
-              BANK OF AMERICA
-            </span>
-            <span className="shrink-0">
-              <Flag large />
-            </span>
+          <a href="#" className="flex items-center min-w-0" aria-label="Bank of America">
+            <img
+              src={boaLogo.url}
+              alt="Bank of America"
+              className="h-7 sm:h-9 lg:h-11 w-auto"
+            />
           </a>
           <div className="flex items-center gap-3 sm:gap-4 text-[#012169] shrink-0">
             <span
