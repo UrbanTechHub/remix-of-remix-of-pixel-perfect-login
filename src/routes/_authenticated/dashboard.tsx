@@ -61,7 +61,7 @@ function Dashboard() {
       {profile?.account_locked && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6">
           <div className="bg-white max-w-md w-full rounded-md shadow-xl p-6 text-center">
-            <img src={boaLogo.url} alt="Bank of America" className="h-8 w-auto mx-auto mb-4" />
+            <img src={boaLogo.url} alt="Bank of America" className="h-14 w-auto mx-auto mb-4" />
             <div className="mx-auto w-12 h-12 rounded-full bg-[#a51c30] text-white flex items-center justify-center text-2xl mb-3">!</div>
             <h2 className="font-bold text-[18px] text-[#a51c30] mb-2">Account Locked</h2>
             <p className="text-[14px] text-[#333] mb-4">
@@ -73,9 +73,6 @@ function Dashboard() {
       )}
       <header className="bg-white border-b border-[#e5e5e5]">
         <div className="max-w-[720px] mx-auto px-4 pt-3 pb-2">
-          <div className="flex items-center justify-center pb-2 border-b border-[#f1f1f1] mb-2">
-            <img src={boaLogo.url} alt="Bank of America" className="h-7 w-auto" />
-          </div>
           <div className="flex items-start justify-between">
             <button onClick={() => navigate({ to: "/menu" })} className="flex flex-col items-center text-[#012169]" aria-label="Menu">
               <MenuIcon />
@@ -162,7 +159,7 @@ function Dashboard() {
             {bankingOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <span>Bank of America</span>
+                  <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
                   <Flag />
                 </div>
 
@@ -198,9 +195,9 @@ function Dashboard() {
             {cardsOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <span>Bank of America</span>
+                  <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
                   <Flag />
-                </div>
+                  </div>
                 <AccountRow
                   label="CORP Account -"
                   sub="Business Advantage Cash Rewards - 9832"
