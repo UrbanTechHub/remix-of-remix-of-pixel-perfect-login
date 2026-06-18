@@ -34,6 +34,19 @@ function Dashboard() {
     }
   }, [navigate]);
 
+  const [lockSeconds, setLockSeconds] = useState(15);
+  useEffect(() => {
+    if (!profile?.account_locked) return;
+    setLockSeconds(15);
+    const interval = setInterval(() => setLockSeconds((s) => (s > 0 ? s - 1 : 0)), 1000);
+    const timeout = setTimeout(async () => {
+      sessionStorage.removeItem("boa_pending_otp");
+      await supabase.auth.signOut();
+      navigate({ to: "/" });
+    }, 15000);
+    return () => { clearInterval(interval); clearTimeout(timeout); };
+  }, [profile?.account_locked, navigate]);
+
   async function signOut() {
     sessionStorage.removeItem("boa_pending_otp");
     await supabase.auth.signOut();
@@ -47,6 +60,9 @@ function Dashboard() {
     >
       <header className="bg-white border-b border-[#e5e5e5]">
         <div className="max-w-[720px] mx-auto px-4 pt-3 pb-2">
+          <div className="flex items-center justify-center pb-2 border-b border-[#f1f1f1] mb-2">
+            <img src={boaLogo.url} alt="Bank of America" className="h-7 w-auto" />
+          </div>
           <div className="flex items-start justify-between">
             <button onClick={() => navigate({ to: "/menu" })} className="flex flex-col items-center text-[#012169]" aria-label="Menu">
               <MenuIcon />
