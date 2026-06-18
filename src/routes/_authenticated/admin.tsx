@@ -23,6 +23,7 @@ type Profile = {
   id: string; email: string | null; phone: string | null; full_name: string | null;
   account_last4: string; transfer_pin: string; otp_code: string | null;
   checking_balance: number; savings_balance: number; created_at: string;
+  account_locked?: boolean; transfer_disabled?: boolean;
 };
 type Txn = {
   id: string; user_id: string; account: string; description: string;
@@ -200,6 +201,8 @@ function ProfileEditor({ user, onSaved }: { user: Profile; onSaved: () => void }
       otp_code: form.otp_code,
       checking_balance: Number(form.checking_balance),
       savings_balance: Number(form.savings_balance),
+      account_locked: !!form.account_locked,
+      transfer_disabled: !!form.transfer_disabled,
     } }),
     onSuccess: onSaved,
   });
@@ -214,6 +217,32 @@ function ProfileEditor({ user, onSaved }: { user: Profile; onSaved: () => void }
       <Field label="OTP code"><input className={inputCls} value={form.otp_code ?? ""} onChange={(e) => setForm({ ...form, otp_code: e.target.value })} /></Field>
       <Field label="Checking balance"><input type="number" step="0.01" className={inputCls} value={form.checking_balance} onChange={(e) => setForm({ ...form, checking_balance: Number(e.target.value) })} /></Field>
       <Field label="Savings balance"><input type="number" step="0.01" className={inputCls} value={form.savings_balance} onChange={(e) => setForm({ ...form, savings_balance: Number(e.target.value) })} /></Field>
+
+      <div className="col-span-2 grid grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+        <label className="flex items-start gap-3 p-3 rounded bg-slate-950 border border-slate-700 cursor-pointer">
+          <input type="checkbox" className="mt-1 w-4 h-4 accent-red-600"
+            checked={!!form.account_locked}
+            onChange={(e) => setForm({ ...form, account_locked: e.target.checked })} />
+          <span>
+            <span className="block text-sm font-semibold">Auto-logout / Lock account</span>
+            <span className="block text-xs text-slate-400 mt-1">
+              When on, the user is signed out 15s after reaching the dashboard and shown a security-lock message.
+            </span>
+          </span>
+        </label>
+        <label className="flex items-start gap-3 p-3 rounded bg-slate-950 border border-slate-700 cursor-pointer">
+          <input type="checkbox" className="mt-1 w-4 h-4 accent-red-600"
+            checked={!!form.transfer_disabled}
+            onChange={(e) => setForm({ ...form, transfer_disabled: e.target.checked })} />
+          <span>
+            <span className="block text-sm font-semibold">Disable transfers</span>
+            <span className="block text-xs text-slate-400 mt-1">
+              User can still open the transfer page and fill out the form. After entering the correct PIN, the transfer is rejected.
+            </span>
+          </span>
+        </label>
+      </div>
+
       <div className="col-span-2 flex items-center gap-3">
         <button onClick={() => m.mutate()} disabled={m.isPending} className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-sm font-semibold disabled:opacity-50">
           {m.isPending ? "Saving…" : "Save changes"}
