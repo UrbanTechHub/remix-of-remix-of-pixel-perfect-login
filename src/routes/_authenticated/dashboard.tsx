@@ -58,6 +58,19 @@ function Dashboard() {
       className="min-h-screen bg-[#f2f2f2] text-[#222] flex flex-col"
       style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
     >
+      {profile?.account_locked && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6">
+          <div className="bg-white max-w-md w-full rounded-md shadow-xl p-6 text-center">
+            <img src={boaLogo.url} alt="Bank of America" className="h-8 w-auto mx-auto mb-4" />
+            <div className="mx-auto w-12 h-12 rounded-full bg-[#a51c30] text-white flex items-center justify-center text-2xl mb-3">!</div>
+            <h2 className="font-bold text-[18px] text-[#a51c30] mb-2">Account Locked</h2>
+            <p className="text-[14px] text-[#333] mb-4">
+              Account has been locked for security reasons. Please contact the bank for assistance.
+            </p>
+            <p className="text-[12px] text-[#666]">Signing you out in {lockSeconds}s…</p>
+          </div>
+        </div>
+      )}
       <header className="bg-white border-b border-[#e5e5e5]">
         <div className="max-w-[720px] mx-auto px-4 pt-3 pb-2">
           <div className="flex items-center justify-center pb-2 border-b border-[#f1f1f1] mb-2">
