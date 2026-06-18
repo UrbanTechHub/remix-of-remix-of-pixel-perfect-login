@@ -61,7 +61,7 @@ function Dashboard() {
       {profile?.account_locked && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6">
           <div className="bg-white max-w-md w-full rounded-md shadow-xl p-6 text-center">
-            <img src={boaLogo.url} alt="Bank of America" className="h-8 w-auto mx-auto mb-4" />
+            <img src={boaLogo.url} alt="Bank of America" className="h-14 w-auto mx-auto mb-4" />
             <div className="mx-auto w-12 h-12 rounded-full bg-[#a51c30] text-white flex items-center justify-center text-2xl mb-3">!</div>
             <h2 className="font-bold text-[18px] text-[#a51c30] mb-2">Account Locked</h2>
             <p className="text-[14px] text-[#333] mb-4">
