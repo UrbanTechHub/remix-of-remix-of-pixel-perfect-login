@@ -89,7 +89,7 @@ function LoginPage() {
             <img
               src={boaLogo.url}
               alt="Bank of America"
-              className="h-12 sm:h-16 lg:h-20 w-auto"
+              className="h-24 sm:h-32 lg:h-40 w-auto"
             />
           </a>
           <div className="flex items-center gap-3 sm:gap-4 text-[#012169] shrink-0">
