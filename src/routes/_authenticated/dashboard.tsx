@@ -197,8 +197,8 @@ function Dashboard() {
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
                   <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
-                  <Flag />
-                  </div>
+                  <img src={boaFlag.url} alt="Bank of America" className="h-4 w-auto" />
+                </div>
                 <AccountRow
                   label="CORP Account -"
                   sub="Business Advantage Cash Rewards - 9832"
