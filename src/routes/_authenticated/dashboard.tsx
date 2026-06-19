@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, useTransactions, formatCurrency, type Transaction } from "@/lib/bankStore";
 import boaLogo from "@/assets/bank-of-america-logo.png.asset.json";
+import boaFlag from "@/assets/bank-of-america-flag.jpg.asset.json";
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
