@@ -332,15 +332,6 @@ function Caret({ open }: { open: boolean }) {
     </svg>
   );
 }
-function Flag() {
-  return (
-    <svg width="26" height="9" viewBox="0 0 46 14" aria-hidden>
-      <path d="M0 2 L30 0 L46 2 L40 4 L10 4 Z" fill="#a51c30" />
-      <path d="M2 6 L32 4 L44 6 L38 8 L12 8 Z" fill="#a51c30" />
-      <path d="M4 10 L34 8 L42 10 L36 12 L14 12 Z" fill="#a51c30" />
-    </svg>
-  );
-}
 function MenuIcon() {
   return <svg width="22" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>;
 }
