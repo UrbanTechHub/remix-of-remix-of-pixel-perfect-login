@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, useTransactions, formatCurrency, type Transaction } from "@/lib/bankStore";
 import boaLogo from "@/assets/bank-of-america-logo.png.asset.json";
+import boaFlag from "@/assets/bank-of-america-flag.jpg.asset.json";
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -160,7 +161,7 @@ function Dashboard() {
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
                   <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
-                  <Flag />
+                  <img src={boaFlag.url} alt="Bank of America" className="h-4 w-auto" />
                 </div>
 
                 <AccountRow
@@ -196,8 +197,8 @@ function Dashboard() {
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
                   <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
-                  <Flag />
-                  </div>
+                  <img src={boaFlag.url} alt="Bank of America" className="h-4 w-auto" />
+                </div>
                 <AccountRow
                   label="CORP Account -"
                   sub="Business Advantage Cash Rewards - 9832"
@@ -328,15 +329,6 @@ function Caret({ open }: { open: boolean }) {
   return (
     <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="#012169" strokeWidth="2" className={`transition-transform ${open ? "" : "rotate-180"}`}>
       <path d="M1 8l6-6 6 6" />
-    </svg>
-  );
-}
-function Flag() {
-  return (
-    <svg width="26" height="9" viewBox="0 0 46 14" aria-hidden>
-      <path d="M0 2 L30 0 L46 2 L40 4 L10 4 Z" fill="#a51c30" />
-      <path d="M2 6 L32 4 L44 6 L38 8 L12 8 Z" fill="#a51c30" />
-      <path d="M4 10 L34 8 L42 10 L36 12 L14 12 Z" fill="#a51c30" />
     </svg>
   );
 }
