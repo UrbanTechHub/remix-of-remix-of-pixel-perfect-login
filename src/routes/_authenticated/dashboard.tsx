@@ -2,8 +2,14 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, useTransactions, formatCurrency, type Transaction } from "@/lib/bankStore";
-import boaLogo from "@/assets/bank-of-america-logo.png.asset.json";
-import boaFlag from "@/assets/bank-of-america-flag.jpg.asset.json";
+const BoaText = ({ className = "" }: { className?: string }) => (
+  <span
+    className={`text-[#012169] font-bold tracking-tight ${className}`}
+    style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+  >
+    Bank of America <span className="text-[#a51c30]">{"\u2741"}</span>
+  </span>
+);
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -62,7 +68,7 @@ function Dashboard() {
       {profile?.account_locked && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6">
           <div className="bg-white max-w-md w-full rounded-md shadow-xl p-6 text-center">
-            <img src={boaLogo.url} alt="Bank of America" className="h-14 w-auto mx-auto mb-4" />
+            <div className="mb-4"><BoaText className="text-xl" /></div>
             <div className="mx-auto w-12 h-12 rounded-full bg-[#a51c30] text-white flex items-center justify-center text-2xl mb-3">!</div>
             <h2 className="font-bold text-[18px] text-[#a51c30] mb-2">Account Locked</h2>
             <p className="text-[14px] text-[#333] mb-4">
@@ -160,8 +166,8 @@ function Dashboard() {
             {bankingOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
-                  <img src={boaFlag.url} alt="Bank of America" className="h-4 w-auto" />
+                  <BoaText className="text-sm normal-case tracking-normal" />
+                  <span />
                 </div>
 
                 <AccountRow
@@ -196,8 +202,8 @@ function Dashboard() {
             {cardsOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <img src={boaLogo.url} alt="Bank of America" className="h-5 w-auto" />
-                  <img src={boaFlag.url} alt="Bank of America" className="h-4 w-auto" />
+                  <BoaText className="text-sm normal-case tracking-normal" />
+                  <span />
                 </div>
                 <AccountRow
                   label="CORP Account -"
