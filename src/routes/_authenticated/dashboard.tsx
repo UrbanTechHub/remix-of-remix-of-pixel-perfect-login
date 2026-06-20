@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, useTransactions, formatCurrency, type Transaction } from "@/lib/bankStore";
+import boaFlag from "@/assets/boa-flag.jpg.asset.json";
 const BoaText = ({ className = "" }: { className?: string }) => (
   <span
     className={`text-[#012169] font-bold tracking-tight ${className}`}
@@ -9,6 +10,9 @@ const BoaText = ({ className = "" }: { className?: string }) => (
   >
     Bank of America <span className="text-[#a51c30]">{"\u2741"}</span>
   </span>
+);
+const BoaFlag = ({ className = "h-5 w-auto" }: { className?: string }) => (
+  <img src={boaFlag.url} alt="Bank of America" className={className} />
 );
 
 
@@ -166,7 +170,7 @@ function Dashboard() {
             {bankingOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <BoaText className="text-sm normal-case tracking-normal" />
+                  <BoaFlag />
                   <span />
                 </div>
 
@@ -202,7 +206,7 @@ function Dashboard() {
             {cardsOpen && (
               <div className="px-4 pb-3">
                 <div className="flex items-center justify-between text-[12px] text-[#666] uppercase tracking-wide pb-2 border-b border-[#eee]">
-                  <BoaText className="text-sm normal-case tracking-normal" />
+                  <BoaFlag />
                   <span />
                 </div>
                 <AccountRow

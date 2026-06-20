@@ -85,17 +85,11 @@ function OtpPage() {
     >
       <header className="border-b border-[#e0e0e0]">
         <div className="max-w-[1180px] mx-auto px-4 py-4 flex items-center gap-2">
-          <span
-            className="text-[#012169] font-bold tracking-tight text-[18px] sm:text-[22px]"
-            style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-          >
-            BANK OF AMERICA
-          </span>
-          <svg width="28" height="9" viewBox="0 0 46 14" aria-hidden>
-            <path d="M0 2 L30 0 L46 2 L40 4 L10 4 Z" fill="#012169" />
-            <path d="M2 6 L32 4 L44 6 L38 8 L12 8 Z" fill="#e31837" />
-            <path d="M4 10 L34 8 L42 10 L36 12 L14 12 Z" fill="#e31837" />
-          </svg>
+          <img
+            src="https://i.ibb.co/wrz3h5mg/8cca67ff371aeb80b9d108df9a15faa1.png"
+            alt="Bank of America"
+            className="h-10 sm:h-12 w-auto"
+          />
         </div>
       </header>
 
