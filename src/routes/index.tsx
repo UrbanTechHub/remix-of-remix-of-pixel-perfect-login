@@ -88,12 +88,11 @@ function LoginPage() {
       <div className="bg-white">
         <div className="max-w-[1280px] mx-auto px-4 py-4 flex items-center justify-between gap-4">
           <a href="#" className="flex items-center" aria-label="Bank of America">
-            <span
-              className="text-[#012169] font-bold text-xl sm:text-2xl tracking-tight"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif", letterSpacing: "0.02em" }}
-            >
-              BANK OF AMERICA <span className="text-[#e31837]">{"\u2741"}</span>
-            </span>
+            <img
+              src="https://i.ibb.co/wrz3h5mg/8cca67ff371aeb80b9d108df9a15faa1.png"
+              alt="Bank of America"
+              className="h-10 sm:h-12 w-auto"
+            />
           </a>
           <div className="hidden md:flex items-center border border-[#bbb] rounded-sm w-[280px]">
             <input
