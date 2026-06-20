@@ -88,7 +88,7 @@ function OtpPage() {
           <img
             src="https://i.ibb.co/wrz3h5mg/8cca67ff371aeb80b9d108df9a15faa1.png"
             alt="Bank of America"
-            className="h-10 sm:h-12 w-auto"
+            className="h-20 sm:h-24 w-auto"
           />
         </div>
       </header>
