@@ -153,11 +153,13 @@ function LoginPage() {
                   </div>
                   <div className="text-[13px] mt-1">{c.bonusLabel}</div>
                   <div className="text-[12px] mt-0.5">No annual fee.</div>
-                  <div className={`mt-3 aspect-[1.586/1] mx-auto max-w-[240px] rounded-md ${c.bg} relative overflow-hidden flex items-center justify-center`}>
-                    {c.tag && (
-                      <div className="absolute top-2 left-0 bg-white text-[#012169] text-[9px] font-bold px-2 py-0.5 tracking-wider">{c.tag}</div>
-                    )}
-                    <div className="text-white text-[10px] tracking-widest font-semibold">BANK OF AMERICA</div>
+                  <div className="mt-3 mx-auto max-w-[240px] relative">
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      className="w-full h-auto rounded-md"
+                      loading="lazy"
+                    />
                   </div>
                   <div className="mt-3 text-[14px]">{c.name}</div>
                   <a href="#" className="block mt-2 mx-auto max-w-[200px] border border-white/70 rounded-full px-3 py-1.5 text-[12px] hover:bg-white/10">
@@ -169,6 +171,106 @@ function LoginPage() {
           </div>
         </div>
       </section>
+
+      {/* Checking offers section */}
+      <section className="bg-[#e8f0f8]">
+        <div className="max-w-[1280px] mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          {/* Left offer card */}
+          <div className="bg-white p-5 rounded-sm shadow-sm">
+            <div className="text-[11px] text-[#666] uppercase tracking-wider mb-1">New Checking Customers</div>
+            <div className="text-[#e31837] text-[20px] font-semibold mb-2">Cash offer up to $500</div>
+            <p className="text-[13px] text-[#333] mb-3">Start by opening a new eligible checking account.</p>
+            <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">See details</a>
+          </div>
+
+          {/* Center amounts */}
+          <div className="text-center text-[#012169]">
+            <div className="text-[28px] font-light leading-tight">$100</div>
+            <div className="text-[12px] text-[#0073cf] mb-1">cash offer</div>
+            <div className="text-[36px] font-light leading-tight">$300</div>
+            <div className="text-[12px] text-[#0073cf] mb-1">cash offer</div>
+            <div className="text-[48px] font-light leading-tight">$500</div>
+            <div className="text-[12px] text-[#0073cf]">cash offer</div>
+          </div>
+
+          {/* Right promo */}
+          <div className="relative bg-white rounded-sm overflow-hidden shadow-sm">
+            <div className="p-5">
+              <div className="text-[#e31837] text-[18px] font-semibold mb-2">Change the game</div>
+              <p className="text-[13px] text-[#333] mb-3">
+                Bank of America champions everyone who dares to ask — What would you like the power to do?
+              </p>
+              <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">Learn more</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Icon features section */}
+      <section className="bg-white border-t border-[#e5e5e5]">
+        <div className="max-w-[1280px] mx-auto px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#012169" strokeWidth="1.5">
+                <rect x="6" y="10" width="36" height="24" rx="3" />
+                <path d="M6 18h36" />
+                <path d="M14 34h20" />
+              </svg>
+            </div>
+            <div className="text-[#e31837] text-[14px] font-semibold">6% customized</div>
+            <div className="text-[#e31837] text-[14px] font-semibold">cash rewards</div>
+          </div>
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#e31837" strokeWidth="1.5">
+                <circle cx="24" cy="24" r="16" />
+                <path d="M24 16v16M16 24h16" />
+              </svg>
+            </div>
+            <div className="text-[#e31837] text-[14px] font-semibold">Cash offer up to $500</div>
+          </div>
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#e31837" strokeWidth="1.5">
+                <path d="M24 8c-6 0-12 5-12 12 0 8 12 20 12 20s12-12 12-20c0-7-6-12-12-12z" />
+                <circle cx="24" cy="20" r="4" />
+              </svg>
+            </div>
+            <div className="text-[#e31837] text-[14px] font-semibold">Custom mobile alerts</div>
+          </div>
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#012169" strokeWidth="1.5">
+                <path d="M12 36c0-6.6 5.4-12 12-12s12 5.4 12 12" />
+                <circle cx="24" cy="18" r="6" />
+                <path d="M6 40h36" />
+              </svg>
+            </div>
+            <div className="text-[#012169] text-[12px] font-bold tracking-wider">MERRILL</div>
+            <div className="text-[#012169] text-[10px] tracking-wider">A BANK OF AMERICA COMPANY</div>
+            <div className="text-[#333] text-[14px] mt-1">Solutions built around you</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom promo banner */}
+      <div className="bg-white border-t border-[#e5e5e5]">
+        <div className="max-w-[1280px] mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 flex items-center justify-center">
+              <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#e31837" strokeWidth="2">
+                <circle cx="24" cy="24" r="16" />
+                <path d="M24 16v16M16 24h16" />
+              </svg>
+            </div>
+            <span className="text-[13px] text-[#333]">
+              <strong className="text-[#e31837]">CASH OFFER UP TO $500</strong> for new checking customers{" "}
+              <a href="#" className="text-[#0073cf] font-semibold hover:underline">See details &gt;</a>
+            </span>
+          </div>
+          <button className="text-[#666] text-lg leading-none" aria-label="Close">✕</button>
+        </div>
+      </div>
 
       {/* Cookie banner */}
       {cookieOpen && (
@@ -188,10 +290,10 @@ function LoginPage() {
 }
 
 const cards = [
-  { name: "Customized Cash Rewards", bonus: "6", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", bg: "bg-gradient-to-br from-[#c41e3a] to-[#8b0000]", tag: undefined as string | undefined },
-  { name: "Unlimited Cash Rewards", bonus: "2", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", bg: "bg-gradient-to-br from-[#8a8a8a] to-[#4a4a4a]", tag: undefined },
-  { name: "Travel Rewards", bonus: "1.5", sup: "", bonusLabel: "points for every $1", cta: "25,000 online bonus points offer", bg: "bg-gradient-to-br from-[#1e3a6e] to-[#0a1a3a]", tag: undefined },
-  { name: "BankAmericard\u00AE", bonus: "0", sup: "%", bonusLabel: "intro APR offer", cta: "Intro APR offer for 21 billing cycles", bg: "bg-gradient-to-br from-[#d8d8d8] to-[#888]", tag: "NEW OFFER" },
+  { name: "Customized Cash Rewards", bonus: "6", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", image: "https://i.ibb.co/r2443WhG/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-cust-newcrd2-8478822-e.webp" },
+  { name: "Unlimited Cash Rewards", bonus: "2", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", image: "https://i.ibb.co/21kCQRM5/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-un-newcrd2-8478822-e.webp" },
+  { name: "Travel Rewards", bonus: "1.5", sup: "", bonusLabel: "points for every $1", cta: "25,000 online bonus points offer", image: "https://i.ibb.co/tTz7m7YG/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-5779014-Travel-3.webp" },
+  { name: "BankAmericard\u00AE", bonus: "0", sup: "%", bonusLabel: "intro APR offer", cta: "Intro APR offer for 21 billing cycles", image: "https://i.ibb.co/fzKLsSNB/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-bac-no-8694270-e.webp" },
 ];
 
 function SearchIcon() {
