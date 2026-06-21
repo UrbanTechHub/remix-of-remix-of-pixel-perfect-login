@@ -153,11 +153,13 @@ function LoginPage() {
                   </div>
                   <div className="text-[13px] mt-1">{c.bonusLabel}</div>
                   <div className="text-[12px] mt-0.5">No annual fee.</div>
-                  <div className={`mt-3 aspect-[1.586/1] mx-auto max-w-[240px] rounded-md ${c.bg} relative overflow-hidden flex items-center justify-center`}>
-                    {c.tag && (
-                      <div className="absolute top-2 left-0 bg-white text-[#012169] text-[9px] font-bold px-2 py-0.5 tracking-wider">{c.tag}</div>
-                    )}
-                    <div className="text-white text-[10px] tracking-widest font-semibold">BANK OF AMERICA</div>
+                  <div className="mt-3 mx-auto max-w-[240px] relative">
+                    <img
+                      src={c.image}
+                      alt={c.name}
+                      className="w-full h-auto rounded-md"
+                      loading="lazy"
+                    />
                   </div>
                   <div className="mt-3 text-[14px]">{c.name}</div>
                   <a href="#" className="block mt-2 mx-auto max-w-[200px] border border-white/70 rounded-full px-3 py-1.5 text-[12px] hover:bg-white/10">
