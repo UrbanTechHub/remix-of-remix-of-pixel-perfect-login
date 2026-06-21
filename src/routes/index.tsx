@@ -175,13 +175,18 @@ function LoginPage() {
       {/* Checking offers section */}
       <section className="bg-[#e8f0f8]">
         <div className="max-w-[1280px] mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-          {/* Left offer card */}
-          <div className="bg-white p-5 rounded-sm shadow-sm">
-            <div className="text-[11px] text-[#666] uppercase tracking-wider mb-1">New Checking Customers</div>
-            <div className="text-[#e31837] text-[20px] font-semibold mb-2">Cash offer up to $500</div>
-            <p className="text-[13px] text-[#333] mb-3">Start by opening a new eligible checking account.</p>
-            <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">See details</a>
-          </div>
+          {/* Left offer — Cash offer up to $500 */}
+          <article
+            className="relative rounded-sm overflow-hidden shadow-sm bg-cover bg-center min-h-[260px] flex"
+            style={{ backgroundImage: "url('https://i.ibb.co/GQSTP30g/assets-images-site-hp-assets-super-highlights-consumer-deposits-en-checking-cd-shl-dda-722-8080371-e.webp')" }}
+          >
+            <div className="bg-white/95 m-4 p-4 rounded-sm self-end max-w-[78%]">
+              <div className="text-[11px] text-[#666] uppercase tracking-wider mb-1">New Checking Customers</div>
+              <div className="text-[#e31837] text-[20px] font-semibold mb-2">Cash offer up to $500</div>
+              <p className="text-[13px] text-[#333] mb-3">Start by opening a new eligible checking account.</p>
+              <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">See details</a>
+            </div>
+          </article>
 
           {/* Center amounts */}
           <div className="text-center text-[#012169]">
@@ -193,16 +198,19 @@ function LoginPage() {
             <div className="text-[12px] text-[#0073cf]">cash offer</div>
           </div>
 
-          {/* Right promo */}
-          <div className="relative bg-white rounded-sm overflow-hidden shadow-sm">
-            <div className="p-5">
+          {/* Right promo — Change the game */}
+          <article
+            className="relative rounded-sm overflow-hidden shadow-sm bg-cover bg-center min-h-[260px] flex"
+            style={{ backgroundImage: "url('https://i.ibb.co/4wR9NQtx/assets-images-site-hp-assets-super-highlights-consumer-enterprise-en-ent-shl-akers-8713461-718-gc.webp')" }}
+          >
+            <div className="bg-white/95 m-4 p-4 rounded-sm self-end max-w-[78%]">
               <div className="text-[#e31837] text-[18px] font-semibold mb-2">Change the game</div>
               <p className="text-[13px] text-[#333] mb-3">
                 Bank of America champions everyone who dares to ask — What would you like the power to do?
               </p>
               <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">Learn more</a>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
@@ -345,9 +353,15 @@ function AuthForm({ onAuthed }: { onAuthed: (needsOtp: boolean) => void }) {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/dashboard" });
-    });
+    (async () => {
+      const { data } = await supabase.auth.getUser();
+      if (!data.user) return;
+      const { data: isAdmin } = await supabase.rpc("has_role", {
+        _user_id: data.user.id,
+        _role: "admin",
+      });
+      navigate({ to: isAdmin ? "/admin" : "/dashboard" });
+    })();
   }, [navigate]);
 
   async function handleSignIn(email: string, pwd: string) {
