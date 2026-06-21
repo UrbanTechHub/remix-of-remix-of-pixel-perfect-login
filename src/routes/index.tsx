@@ -190,10 +190,10 @@ function LoginPage() {
 }
 
 const cards = [
-  { name: "Customized Cash Rewards", bonus: "6", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", bg: "bg-gradient-to-br from-[#c41e3a] to-[#8b0000]", tag: undefined as string | undefined },
-  { name: "Unlimited Cash Rewards", bonus: "2", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", bg: "bg-gradient-to-br from-[#8a8a8a] to-[#4a4a4a]", tag: undefined },
-  { name: "Travel Rewards", bonus: "1.5", sup: "", bonusLabel: "points for every $1", cta: "25,000 online bonus points offer", bg: "bg-gradient-to-br from-[#1e3a6e] to-[#0a1a3a]", tag: undefined },
-  { name: "BankAmericard\u00AE", bonus: "0", sup: "%", bonusLabel: "intro APR offer", cta: "Intro APR offer for 21 billing cycles", bg: "bg-gradient-to-br from-[#d8d8d8] to-[#888]", tag: "NEW OFFER" },
+  { name: "Customized Cash Rewards", bonus: "6", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", image: "https://i.ibb.co/r2443WhG/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-cust-newcrd2-8478822-e.webp" },
+  { name: "Unlimited Cash Rewards", bonus: "2", sup: "%", bonusLabel: "cash back offer", cta: "$200 online bonus offer", image: "https://i.ibb.co/21kCQRM5/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-un-newcrd2-8478822-e.webp" },
+  { name: "Travel Rewards", bonus: "1.5", sup: "", bonusLabel: "points for every $1", cta: "25,000 online bonus points offer", image: "https://i.ibb.co/tTz7m7YG/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-5779014-Travel-3.webp" },
+  { name: "BankAmericard\u00AE", bonus: "0", sup: "%", bonusLabel: "intro APR offer", cta: "Intro APR offer for 21 billing cycles", image: "https://i.ibb.co/fzKLsSNB/assets-images-site-hp-assets-mastheads-consumer-cards-en-4-card-card-mh-bac-no-8694270-e.webp" },
 ];
 
 function SearchIcon() {
