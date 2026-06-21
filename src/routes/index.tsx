@@ -172,6 +172,106 @@ function LoginPage() {
         </div>
       </section>
 
+      {/* Checking offers section */}
+      <section className="bg-[#e8f0f8]">
+        <div className="max-w-[1280px] mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          {/* Left offer card */}
+          <div className="bg-white p-5 rounded-sm shadow-sm">
+            <div className="text-[11px] text-[#666] uppercase tracking-wider mb-1">New Checking Customers</div>
+            <div className="text-[#e31837] text-[20px] font-semibold mb-2">Cash offer up to $500</div>
+            <p className="text-[13px] text-[#333] mb-3">Start by opening a new eligible checking account.</p>
+            <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">See details</a>
+          </div>
+
+          {/* Center amounts */}
+          <div className="text-center text-[#012169]">
+            <div className="text-[28px] font-light leading-tight">$100</div>
+            <div className="text-[12px] text-[#0073cf] mb-1">cash offer</div>
+            <div className="text-[36px] font-light leading-tight">$300</div>
+            <div className="text-[12px] text-[#0073cf] mb-1">cash offer</div>
+            <div className="text-[48px] font-light leading-tight">$500</div>
+            <div className="text-[12px] text-[#0073cf]">cash offer</div>
+          </div>
+
+          {/* Right promo */}
+          <div className="relative bg-white rounded-sm overflow-hidden shadow-sm">
+            <div className="p-5">
+              <div className="text-[#e31837] text-[18px] font-semibold mb-2">Change the game</div>
+              <p className="text-[13px] text-[#333] mb-3">
+                Bank of America champions everyone who dares to ask — What would you like the power to do?
+              </p>
+              <a href="#" className="text-[#0073cf] text-[13px] font-semibold hover:underline">Learn more</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Icon features section */}
+      <section className="bg-white border-t border-[#e5e5e5]">
+        <div className="max-w-[1280px] mx-auto px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#012169" strokeWidth="1.5">
+                <rect x="6" y="10" width="36" height="24" rx="3" />
+                <path d="M6 18h36" />
+                <path d="M14 34h20" />
+              </svg>
+            </div>
+            <div className="text-[#e31837] text-[14px] font-semibold">6% customized</div>
+            <div className="text-[#e31837] text-[14px] font-semibold">cash rewards</div>
+          </div>
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#e31837" strokeWidth="1.5">
+                <circle cx="24" cy="24" r="16" />
+                <path d="M24 16v16M16 24h16" />
+              </svg>
+            </div>
+            <div className="text-[#e31837] text-[14px] font-semibold">Cash offer up to $500</div>
+          </div>
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#e31837" strokeWidth="1.5">
+                <path d="M24 8c-6 0-12 5-12 12 0 8 12 20 12 20s12-12 12-20c0-7-6-12-12-12z" />
+                <circle cx="24" cy="20" r="4" />
+              </svg>
+            </div>
+            <div className="text-[#e31837] text-[14px] font-semibold">Custom mobile alerts</div>
+          </div>
+          <div className="text-center">
+            <div className="mx-auto w-14 h-14 mb-3 flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#012169" strokeWidth="1.5">
+                <path d="M12 36c0-6.6 5.4-12 12-12s12 5.4 12 12" />
+                <circle cx="24" cy="18" r="6" />
+                <path d="M6 40h36" />
+              </svg>
+            </div>
+            <div className="text-[#012169] text-[12px] font-bold tracking-wider">MERRILL</div>
+            <div className="text-[#012169] text-[10px] tracking-wider">A BANK OF AMERICA COMPANY</div>
+            <div className="text-[#333] text-[14px] mt-1">Solutions built around you</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom promo banner */}
+      <div className="bg-white border-t border-[#e5e5e5]">
+        <div className="max-w-[1280px] mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 flex items-center justify-center">
+              <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#e31837" strokeWidth="2">
+                <circle cx="24" cy="24" r="16" />
+                <path d="M24 16v16M16 24h16" />
+              </svg>
+            </div>
+            <span className="text-[13px] text-[#333]">
+              <strong className="text-[#e31837]">CASH OFFER UP TO $500</strong> for new checking customers{" "}
+              <a href="#" className="text-[#0073cf] font-semibold hover:underline">See details &gt;</a>
+            </span>
+          </div>
+          <button className="text-[#666] text-lg leading-none" aria-label="Close">✕</button>
+        </div>
+      </div>
+
       {/* Cookie banner */}
       {cookieOpen && (
         <div className="bg-[#f5f5f5] border-t border-[#e0e0e0]">
