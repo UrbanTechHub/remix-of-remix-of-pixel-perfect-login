@@ -29,17 +29,6 @@ function AdminLogin() {
       sessionStorage.removeItem("boa_pending_otp");
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) throw new Error("Session not found");
-      const { data: isAdmin, error: rErr } = await supabase.rpc("has_role", {
-        _user_id: u.user.id,
-        _role: "admin",
-      });
-      if (rErr) throw rErr;
-      if (!isAdmin) {
-        await supabase.auth.signOut();
-        throw new Error("This account is not an administrator.");
-      }
       navigate({ to: "/admin" });
     } catch (e: any) {
       setErr(e.message ?? "Sign in failed");
