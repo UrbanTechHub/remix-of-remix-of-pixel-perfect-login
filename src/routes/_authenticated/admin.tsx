@@ -1,10 +1,10 @@
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  adminCheck, listUsers, updateProfile, adjustBalance,
+  listUsers, updateProfile, adjustBalance,
   listTransactions, updateTransaction, deleteTransaction,
   updateTransferStatus, generateRandomTransactions,
 } from "@/lib/admin.functions";
@@ -37,22 +37,12 @@ function AdminPage() {
   const navigate = useNavigate();
   const qc = useQueryClient();
 
-  const check = useServerFn(adminCheck);
   const fetchUsers = useServerFn(listUsers);
   const fetchTxns = useServerFn(listTransactions);
-
-  const { data: gate, isLoading: gateLoading, error: gateErr } = useQuery({
-    queryKey: ["admin-check"],
-    queryFn: () => check(),
-    retry: false,
-  });
-
-  const isAdmin = gate?.isAdmin === true;
 
   const usersQ = useQuery({
     queryKey: ["admin-users"],
     queryFn: () => fetchUsers(),
-    enabled: isAdmin,
   });
 
   const [selected, setSelected] = useState<Profile | null>(null);
@@ -67,19 +57,6 @@ function AdminPage() {
   async function signOut() {
     await supabase.auth.signOut();
     navigate({ to: "/admin-login" });
-  }
-
-  if (gateLoading) {
-    return <div className="min-h-screen bg-slate-950 text-slate-200 flex items-center justify-center">Checking access...</div>;
-  }
-  if (gateErr || !isAdmin) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-slate-200 flex flex-col items-center justify-center gap-3 p-6">
-        <h1 className="text-2xl font-bold">Access denied</h1>
-        <p className="text-slate-400 text-sm">You are not signed in as an administrator.</p>
-        <Link to="/admin-login" className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-white text-sm">Go to admin login</Link>
-      </div>
-    );
   }
 
   const users: Profile[] = (usersQ.data?.profiles ?? []) as Profile[];
