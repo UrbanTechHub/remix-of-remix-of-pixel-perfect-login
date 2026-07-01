@@ -2,10 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 async function assertAdmin(ctx: { supabase: any; userId: string }) {
-  const { data, error } = await ctx.supabase.rpc("has_role", {
-    _user_id: ctx.userId,
-    _role: "admin",
-  });
+  const { data, error } = await ctx.supabase
+    .from("user_roles")
+    .select("user_id")
+    .eq("user_id", ctx.userId)
+    .eq("role", "admin")
+    .maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) throw new Error("Forbidden: admin only");
 }
@@ -13,10 +15,13 @@ async function assertAdmin(ctx: { supabase: any; userId: string }) {
 export const adminCheck = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "admin",
-    });
+    const { data, error } = await context.supabase
+      .from("user_roles")
+      .select("user_id")
+      .eq("user_id", context.userId)
+      .eq("role", "admin")
+      .maybeSingle();
+    if (error) throw new Error(error.message);
     return { isAdmin: Boolean(data) };
   });
 
@@ -24,8 +29,7 @@ export const listUsers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: profiles, error } = await supabaseAdmin
+    const { data: profiles, error } = await context.supabase
       .from("profiles")
       .select("*")
       .order("created_at", { ascending: false });
@@ -50,9 +54,8 @@ export const updateProfile = createServerFn({ method: "POST" })
   }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { id, ...patch } = data;
-    const { error } = await supabaseAdmin.from("profiles").update(patch).eq("id", id);
+    const { error } = await context.supabase.from("profiles").update(patch).eq("id", id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -68,10 +71,9 @@ export const adjustBalance = createServerFn({ method: "POST" })
   }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const col = data.account === "checking" ? "checking_balance" : "savings_balance";
-    const { data: prof, error: pErr } = await supabaseAdmin
+    const { data: prof, error: pErr } = await context.supabase
       .from("profiles").select(col).eq("id", data.user_id).single();
     if (pErr) throw new Error(pErr.message);
 
@@ -79,11 +81,11 @@ export const adjustBalance = createServerFn({ method: "POST" })
     const next = current + Number(data.amount);
 
     const patch: Record<string, number> = { [col]: next };
-    const { error: uErr } = await supabaseAdmin
+    const { error: uErr } = await context.supabase
       .from("profiles").update(patch as any).eq("id", data.user_id);
     if (uErr) throw new Error(uErr.message);
 
-    const { error: tErr } = await supabaseAdmin.from("transactions").insert({
+    const { error: tErr } = await context.supabase.from("transactions").insert({
       user_id: data.user_id,
       account: data.account,
       description: data.description,
@@ -101,8 +103,7 @@ export const listTransactions = createServerFn({ method: "GET" })
   .inputValidator((d: { user_id?: string } | undefined) => d ?? {})
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let q = supabaseAdmin.from("transactions").select("*").order("created_at", { ascending: false }).limit(500);
+    let q = context.supabase.from("transactions").select("*").order("created_at", { ascending: false }).limit(500);
     if (data?.user_id) q = q.eq("user_id", data.user_id);
     const { data: rows, error } = await q;
     if (error) throw new Error(error.message);
@@ -123,9 +124,8 @@ export const updateTransaction = createServerFn({ method: "POST" })
   }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { id, ...patch } = data;
-    const { error } = await supabaseAdmin.from("transactions").update(patch).eq("id", id);
+    const { error } = await context.supabase.from("transactions").update(patch).eq("id", id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -135,8 +135,7 @@ export const deleteTransaction = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("transactions").delete().eq("id", data.id);
+    const { error } = await context.supabase.from("transactions").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -146,8 +145,7 @@ export const updateTransferStatus = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string; status: "pending" | "completed" | "failed" | "on_hold" | "reversed" }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("transactions").update({ status: data.status }).eq("id", data.id);
+    const { error } = await context.supabase.from("transactions").update({ status: data.status }).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -172,7 +170,6 @@ export const generateRandomTransactions = createServerFn({ method: "POST" })
   .inputValidator((d: { user_id: string; count: number }) => d)
   .handler(async ({ context, data }) => {
     await assertAdmin(context);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const count = Math.max(1, Math.min(50, Math.floor(data.count)));
     const rows = [];
     let checkingDelta = 0;
@@ -197,14 +194,14 @@ export const generateRandomTransactions = createServerFn({ method: "POST" })
         created_at: ts,
       });
     }
-    const { error } = await supabaseAdmin.from("transactions").insert(rows);
+    const { error } = await context.supabase.from("transactions").insert(rows);
     if (error) throw new Error(error.message);
 
     // Update balances
-    const { data: prof, error: pErr } = await supabaseAdmin
+    const { data: prof, error: pErr } = await context.supabase
       .from("profiles").select("checking_balance,savings_balance").eq("id", data.user_id).single();
     if (pErr) throw new Error(pErr.message);
-    const { error: uErr } = await supabaseAdmin.from("profiles").update({
+    const { error: uErr } = await context.supabase.from("profiles").update({
       checking_balance: Number(prof.checking_balance) + checkingDelta,
       savings_balance: Number(prof.savings_balance) + savingsDelta,
     }).eq("id", data.user_id);

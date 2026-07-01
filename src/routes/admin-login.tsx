@@ -25,22 +25,35 @@ function AdminLogin() {
     setErr(null);
     setLoading(true);
     try {
-      // Clear any pending OTP gate from regular user flow
+      // Clear any stale regular-user session / OTP gate before admin sign-in.
       sessionStorage.removeItem("boa_pending_otp");
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      await supabase.auth.signOut({ scope: "local" });
+
+      const { data: signInData, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) throw new Error("Session not found");
-      const { data: isAdmin, error: rErr } = await supabase.rpc("has_role", {
-        _user_id: u.user.id,
-        _role: "admin",
-      });
+
+      if (signInData.session) {
+        await supabase.auth.setSession({
+          access_token: signInData.session.access_token,
+          refresh_token: signInData.session.refresh_token,
+        });
+      }
+
+      const userId = signInData.user?.id;
+      if (!userId) throw new Error("Session not found");
+
+      const { data: adminRole, error: rErr } = await supabase
+        .from("user_roles")
+        .select("user_id")
+        .eq("user_id", userId)
+        .eq("role", "admin")
+        .maybeSingle();
       if (rErr) throw rErr;
-      if (!isAdmin) {
+      if (!adminRole) {
         await supabase.auth.signOut();
         throw new Error("This account is not an administrator.");
       }
-      navigate({ to: "/admin" });
+      navigate({ to: "/admin", replace: true });
     } catch (e: any) {
       setErr(e.message ?? "Sign in failed");
     } finally {

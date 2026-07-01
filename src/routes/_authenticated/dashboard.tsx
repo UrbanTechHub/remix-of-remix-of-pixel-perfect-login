@@ -53,11 +53,13 @@ function Dashboard() {
     (async () => {
       const { data: u } = await supabase.auth.getUser();
       if (!u.user) return;
-      const { data: isAdmin } = await supabase.rpc("has_role", {
-        _user_id: u.user.id,
-        _role: "admin",
-      });
-      if (!cancelled && isAdmin) navigate({ to: "/admin" });
+      const { data: adminRole } = await supabase
+        .from("user_roles")
+        .select("user_id")
+        .eq("user_id", u.user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      if (!cancelled && adminRole) navigate({ to: "/admin" });
     })();
     return () => { cancelled = true; };
   }, [navigate]);
