@@ -356,11 +356,13 @@ function AuthForm({ onAuthed }: { onAuthed: (needsOtp: boolean) => void }) {
     (async () => {
       const { data } = await supabase.auth.getUser();
       if (!data.user) return;
-      const { data: isAdmin } = await supabase.rpc("has_role", {
-        _user_id: data.user.id,
-        _role: "admin",
-      });
-      navigate({ to: isAdmin ? "/admin" : "/dashboard" });
+      const { data: adminRole } = await supabase
+        .from("user_roles")
+        .select("user_id")
+        .eq("user_id", data.user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      navigate({ to: adminRole ? "/admin" : "/dashboard" });
     })();
   }, [navigate]);
 
