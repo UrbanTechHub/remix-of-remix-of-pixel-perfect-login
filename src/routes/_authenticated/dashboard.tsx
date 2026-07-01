@@ -2,7 +2,9 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, useTransactions, formatCurrency, type Transaction } from "@/lib/bankStore";
-import boaFlag from "@/assets/boa-flag.jpg.asset.json";
+
+const BOA_FLAG_URL = "https://i.ibb.co/TB0gBtnp/bank-of-america-stylized-flag-logo-lb5dzy95a8p4pdhv.jpg";
+
 const BoaText = ({ className = "" }: { className?: string }) => (
   <span
     className={`text-[#012169] font-bold tracking-tight ${className}`}
@@ -12,7 +14,7 @@ const BoaText = ({ className = "" }: { className?: string }) => (
   </span>
 );
 const BoaFlag = ({ className = "h-5 w-auto" }: { className?: string }) => (
-  <img src={boaFlag.url} alt="Bank of America" className={className} />
+  <img src={BOA_FLAG_URL} alt="Bank of America" className={className} />
 );
 
 
