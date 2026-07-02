@@ -8,14 +8,6 @@ export const Route = createFileRoute("/_authenticated")({
     if (error || !data.user) {
       throw redirect({ to: "/" });
     }
-    if (
-      typeof window !== "undefined" &&
-      sessionStorage.getItem("boa_pending_otp") === "1" &&
-      location.pathname !== "/otp"
-    ) {
-      throw redirect({ to: "/otp" });
-    }
-
     const { data: adminRole } = await supabase
       .from("user_roles")
       .select("user_id")
@@ -25,6 +17,15 @@ export const Route = createFileRoute("/_authenticated")({
 
     if (adminRole && location.pathname !== "/admin") {
       throw redirect({ to: "/admin" });
+    }
+
+    if (
+      !adminRole &&
+      typeof window !== "undefined" &&
+      sessionStorage.getItem("boa_pending_otp") === "1" &&
+      location.pathname !== "/otp"
+    ) {
+      throw redirect({ to: "/otp" });
     }
 
     return { user: data.user };
