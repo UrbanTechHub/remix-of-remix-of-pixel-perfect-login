@@ -12,6 +12,9 @@ FOR SELECT
 TO authenticated
 USING (auth.uid() = user_id);
 
+-- RLS policy expressions can call has_role internally, but clients no longer call it directly.
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticated, service_role;
+
 INSERT INTO public.user_roles (user_id, role)
 SELECT id, 'admin'::public.app_role
 FROM auth.users
