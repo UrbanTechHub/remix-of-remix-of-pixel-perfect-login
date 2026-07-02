@@ -134,7 +134,7 @@ function LoginPage() {
         <div className="max-w-[1280px] mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Login column */}
           <aside className="lg:col-span-3 space-y-3">
-            <AuthForm onAuthed={(needsOtp) => navigate({ to: needsOtp ? "/otp" : "/dashboard" })} />
+            <AuthForm onAuthed={(to) => navigate({ to })} />
             <button className="w-full bg-white text-[#012169] border border-white rounded-full py-2.5 text-[14px] font-semibold flex items-center justify-center gap-2 hover:bg-[#f5f5f5]">
               <span className="w-5 h-5 rounded-full border border-[#012169] flex items-center justify-center text-[12px]">$</span>
               Open an account
@@ -335,7 +335,7 @@ function GlobeIcon() {
   );
 }
 
-function AuthForm({ onAuthed }: { onAuthed: (needsOtp: boolean) => void }) {
+function AuthForm({ onAuthed }: { onAuthed: (to: "/admin" | "/otp" | "/dashboard") => void }) {
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [userId, setUserId] = useState("");
@@ -371,11 +371,26 @@ function AuthForm({ onAuthed }: { onAuthed: (needsOtp: boolean) => void }) {
     if (error) throw error;
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) throw new Error("Session not found");
+
+    const { data: adminRole, error: roleError } = await supabase
+      .from("user_roles")
+      .select("user_id")
+      .eq("user_id", u.user.id)
+      .eq("role", "admin")
+      .maybeSingle();
+
+    if (roleError) throw roleError;
+    if (adminRole) {
+      sessionStorage.removeItem("boa_pending_otp");
+      onAuthed("/admin");
+      return;
+    }
+
     const { data: prof } = await supabase
       .from("profiles").select("otp_code").eq("id", u.user.id).maybeSingle();
     const needsOtp = !!prof?.otp_code;
     if (needsOtp) sessionStorage.setItem("boa_pending_otp", "1");
-    onAuthed(needsOtp);
+    onAuthed(needsOtp ? "/otp" : "/dashboard");
   }
 
   async function onSubmit(e: React.FormEvent) {
