@@ -1,19 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 
-async function assertAdmin() {
-  const { requireAdminContext } = await import("./admin-auth.server");
-  return requireAdminContext();
-}
-
 export const adminCheck = createServerFn({ method: "GET" })
   .handler(async () => {
-    await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    await requireAdminContext();
     return { isAdmin: true };
   });
 
 export const listUsers = createServerFn({ method: "GET" })
   .handler(async () => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { data: profiles, error } = await admin.supabase
       .from("profiles")
       .select("*")
@@ -37,7 +34,8 @@ export const updateProfile = createServerFn({ method: "POST" })
     transfer_disabled?: boolean;
   }) => d)
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { id, ...patch } = data;
     const { error } = await admin.supabase.from("profiles").update(patch).eq("id", id);
     if (error) throw new Error(error.message);
@@ -53,7 +51,8 @@ export const adjustBalance = createServerFn({ method: "POST" })
     memo?: string;
   }) => d)
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
 
     const col = data.account === "checking" ? "checking_balance" : "savings_balance";
     const { data: prof, error: pErr } = await admin.supabase
@@ -84,7 +83,8 @@ export const adjustBalance = createServerFn({ method: "POST" })
 export const listTransactions = createServerFn({ method: "GET" })
   .inputValidator((d: { user_id?: string } | undefined) => d ?? {})
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     let q = admin.supabase.from("transactions").select("*").order("created_at", { ascending: false }).limit(500);
     if (data?.user_id) q = q.eq("user_id", data.user_id);
     const { data: rows, error } = await q;
@@ -104,7 +104,8 @@ export const updateTransaction = createServerFn({ method: "POST" })
     created_at?: string;
   }) => d)
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { id, ...patch } = data;
     const { error } = await admin.supabase.from("transactions").update(patch).eq("id", id);
     if (error) throw new Error(error.message);
@@ -114,7 +115,8 @@ export const updateTransaction = createServerFn({ method: "POST" })
 export const deleteTransaction = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => d)
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { error } = await admin.supabase.from("transactions").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -123,7 +125,8 @@ export const deleteTransaction = createServerFn({ method: "POST" })
 export const updateTransferStatus = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string; status: "pending" | "completed" | "failed" | "on_hold" | "reversed" }) => d)
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { error } = await admin.supabase.from("transactions").update({ status: data.status }).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
@@ -147,7 +150,8 @@ const SAMPLE_MERCHANTS = [
 export const generateRandomTransactions = createServerFn({ method: "POST" })
   .inputValidator((d: { user_id: string; count: number }) => d)
   .handler(async ({ data }) => {
-    const admin = await assertAdmin();
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const count = Math.max(1, Math.min(50, Math.floor(data.count)));
     const rows = [];
     let checkingDelta = 0;
