@@ -1,6 +1,8 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getAdminSession } from "@/lib/admin-auth.functions";
 
 export const Route = createFileRoute("/admin-login")({
   head: () => ({
@@ -15,6 +17,7 @@ export const Route = createFileRoute("/admin-login")({
 
 function AdminLogin() {
   const navigate = useNavigate();
+  const checkAdmin = useServerFn(getAdminSession);
   const [email, setEmail] = useState("admin@mail.com");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -39,17 +42,8 @@ function AdminLogin() {
         });
       }
 
-      const userId = signInData.user?.id;
-      if (!userId) throw new Error("Session not found");
-
-      const { data: adminRole, error: rErr } = await supabase
-        .from("user_roles")
-        .select("user_id")
-        .eq("user_id", userId)
-        .eq("role", "admin")
-        .maybeSingle();
-      if (rErr) throw rErr;
-      if (!adminRole) {
+      const admin = await checkAdmin();
+      if (!admin.isAdmin) {
         await supabase.auth.signOut();
         throw new Error("This account is not an administrator.");
       }

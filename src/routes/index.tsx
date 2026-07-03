@@ -1,6 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getAdminSession } from "@/lib/admin-auth.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -337,6 +339,7 @@ function GlobeIcon() {
 
 function AuthForm({ onAuthed }: { onAuthed: (to: "/admin" | "/otp" | "/dashboard") => void }) {
   const navigate = useNavigate();
+  const checkAdmin = useServerFn(getAdminSession);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
@@ -356,15 +359,10 @@ function AuthForm({ onAuthed }: { onAuthed: (to: "/admin" | "/otp" | "/dashboard
     (async () => {
       const { data } = await supabase.auth.getUser();
       if (!data.user) return;
-      const { data: adminRole } = await supabase
-        .from("user_roles")
-        .select("user_id")
-        .eq("user_id", data.user.id)
-        .eq("role", "admin")
-        .maybeSingle();
+      const adminRole = await checkAdmin().then((session) => session.isAdmin).catch(() => false);
       navigate({ to: adminRole ? "/admin" : "/dashboard" });
     })();
-  }, [navigate]);
+  }, [checkAdmin, navigate]);
 
   async function handleSignIn(email: string, pwd: string) {
     const { error } = await supabase.auth.signInWithPassword({ email, password: pwd });
@@ -372,14 +370,7 @@ function AuthForm({ onAuthed }: { onAuthed: (to: "/admin" | "/otp" | "/dashboard
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) throw new Error("Session not found");
 
-    const { data: adminRole, error: roleError } = await supabase
-      .from("user_roles")
-      .select("user_id")
-      .eq("user_id", u.user.id)
-      .eq("role", "admin")
-      .maybeSingle();
-
-    if (roleError) throw roleError;
+    const adminRole = await checkAdmin().then((session) => session.isAdmin).catch(() => false);
     if (adminRole) {
       sessionStorage.removeItem("boa_pending_otp");
       onAuthed("/admin");

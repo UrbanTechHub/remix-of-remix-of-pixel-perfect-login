@@ -1,35 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-
-async function assertAdmin(ctx: { supabase: any; userId: string }) {
-  const { data, error } = await ctx.supabase
-    .from("user_roles")
-    .select("user_id")
-    .eq("user_id", ctx.userId)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!data) throw new Error("Forbidden: admin only");
-}
 
 export const adminCheck = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data, error } = await context.supabase
-      .from("user_roles")
-      .select("user_id")
-      .eq("user_id", context.userId)
-      .eq("role", "admin")
-      .maybeSingle();
-    if (error) throw new Error(error.message);
-    return { isAdmin: Boolean(data) };
+  .handler(async () => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    await requireAdminContext();
+    return { isAdmin: true };
   });
 
 export const listUsers = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    await assertAdmin(context);
-    const { data: profiles, error } = await context.supabase
+  .handler(async () => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
+    const { data: profiles, error } = await admin.supabase
       .from("profiles")
       .select("*")
       .order("created_at", { ascending: false });
@@ -38,7 +20,6 @@ export const listUsers = createServerFn({ method: "GET" })
   });
 
 export const updateProfile = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: {
     id: string;
     full_name?: string | null;
@@ -52,16 +33,16 @@ export const updateProfile = createServerFn({ method: "POST" })
     account_locked?: boolean;
     transfer_disabled?: boolean;
   }) => d)
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { id, ...patch } = data;
-    const { error } = await context.supabase.from("profiles").update(patch).eq("id", id);
+    const { error } = await admin.supabase.from("profiles").update(patch).eq("id", id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
 
 export const adjustBalance = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: {
     user_id: string;
     account: "checking" | "savings";
@@ -69,11 +50,12 @@ export const adjustBalance = createServerFn({ method: "POST" })
     description: string;
     memo?: string;
   }) => d)
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
 
     const col = data.account === "checking" ? "checking_balance" : "savings_balance";
-    const { data: prof, error: pErr } = await context.supabase
+    const { data: prof, error: pErr } = await admin.supabase
       .from("profiles").select(col).eq("id", data.user_id).single();
     if (pErr) throw new Error(pErr.message);
 
@@ -81,11 +63,11 @@ export const adjustBalance = createServerFn({ method: "POST" })
     const next = current + Number(data.amount);
 
     const patch: Record<string, number> = { [col]: next };
-    const { error: uErr } = await context.supabase
+    const { error: uErr } = await admin.supabase
       .from("profiles").update(patch as any).eq("id", data.user_id);
     if (uErr) throw new Error(uErr.message);
 
-    const { error: tErr } = await context.supabase.from("transactions").insert({
+    const { error: tErr } = await admin.supabase.from("transactions").insert({
       user_id: data.user_id,
       account: data.account,
       description: data.description,
@@ -99,11 +81,11 @@ export const adjustBalance = createServerFn({ method: "POST" })
   });
 
 export const listTransactions = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: { user_id?: string } | undefined) => d ?? {})
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
-    let q = context.supabase.from("transactions").select("*").order("created_at", { ascending: false }).limit(500);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
+    let q = admin.supabase.from("transactions").select("*").order("created_at", { ascending: false }).limit(500);
     if (data?.user_id) q = q.eq("user_id", data.user_id);
     const { data: rows, error } = await q;
     if (error) throw new Error(error.message);
@@ -111,7 +93,6 @@ export const listTransactions = createServerFn({ method: "GET" })
   });
 
 export const updateTransaction = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: {
     id: string;
     description?: string;
@@ -122,30 +103,31 @@ export const updateTransaction = createServerFn({ method: "POST" })
     account?: "checking" | "savings";
     created_at?: string;
   }) => d)
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const { id, ...patch } = data;
-    const { error } = await context.supabase.from("transactions").update(patch).eq("id", id);
+    const { error } = await admin.supabase.from("transactions").update(patch).eq("id", id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
 
 export const deleteTransaction = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: { id: string }) => d)
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
-    const { error } = await context.supabase.from("transactions").delete().eq("id", data.id);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
+    const { error } = await admin.supabase.from("transactions").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
 
 export const updateTransferStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: { id: string; status: "pending" | "completed" | "failed" | "on_hold" | "reversed" }) => d)
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
-    const { error } = await context.supabase.from("transactions").update({ status: data.status }).eq("id", data.id);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
+    const { error } = await admin.supabase.from("transactions").update({ status: data.status }).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -166,10 +148,10 @@ const SAMPLE_MERCHANTS = [
 ];
 
 export const generateRandomTransactions = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
   .inputValidator((d: { user_id: string; count: number }) => d)
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context);
+  .handler(async ({ data }) => {
+    const { requireAdminContext } = await import("./admin-auth.server");
+    const admin = await requireAdminContext();
     const count = Math.max(1, Math.min(50, Math.floor(data.count)));
     const rows = [];
     let checkingDelta = 0;
@@ -194,14 +176,14 @@ export const generateRandomTransactions = createServerFn({ method: "POST" })
         created_at: ts,
       });
     }
-    const { error } = await context.supabase.from("transactions").insert(rows);
+    const { error } = await admin.supabase.from("transactions").insert(rows);
     if (error) throw new Error(error.message);
 
     // Update balances
-    const { data: prof, error: pErr } = await context.supabase
+    const { data: prof, error: pErr } = await admin.supabase
       .from("profiles").select("checking_balance,savings_balance").eq("id", data.user_id).single();
     if (pErr) throw new Error(pErr.message);
-    const { error: uErr } = await context.supabase.from("profiles").update({
+    const { error: uErr } = await admin.supabase.from("profiles").update({
       checking_balance: Number(prof.checking_balance) + checkingDelta,
       savings_balance: Number(prof.savings_balance) + savingsDelta,
     }).eq("id", data.user_id);

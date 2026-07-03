@@ -1,7 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile, useTransactions, formatCurrency, type Transaction } from "@/lib/bankStore";
+import { getAdminSession } from "@/lib/admin-auth.functions";
 
 const BOA_FLAG_URL = "https://i.ibb.co/TB0gBtnp/bank-of-america-stylized-flag-logo-lb5dzy95a8p4pdhv.jpg";
 
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const navigate = useNavigate();
+  const checkAdmin = useServerFn(getAdminSession);
   const { profile, loading } = useProfile();
   const { transactions, loading: txLoading } = useTransactions();
   const [tab, setTab] = useState<"accounts" | "dashboard">("accounts");
@@ -53,16 +56,11 @@ function Dashboard() {
     (async () => {
       const { data: u } = await supabase.auth.getUser();
       if (!u.user) return;
-      const { data: adminRole } = await supabase
-        .from("user_roles")
-        .select("user_id")
-        .eq("user_id", u.user.id)
-        .eq("role", "admin")
-        .maybeSingle();
+      const adminRole = await checkAdmin().then((session) => session.isAdmin).catch(() => false);
       if (!cancelled && adminRole) navigate({ to: "/admin" });
     })();
     return () => { cancelled = true; };
-  }, [navigate]);
+  }, [checkAdmin, navigate]);
 
   const [lockSeconds, setLockSeconds] = useState(15);
   useEffect(() => {
