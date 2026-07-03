@@ -1,9 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { getRequest } from "@tanstack/react-start/server";
 import type { Database } from "@/integrations/supabase/types";
 
 type AdminContext = {
-  supabase: ReturnType<typeof createClient<Database>>;
+  supabase: SupabaseClient<Database>;
   userId: string;
 };
 
